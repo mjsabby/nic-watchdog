@@ -1,0 +1,28 @@
+[Unit]
+Description=Targeted PCI NIC failure recovery
+After=systemd-networkd.service
+Wants=systemd-networkd.service
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/nic-watchdog --interface enp16s0 --recover
+Restart=on-failure
+RestartSec=10
+StateDirectory=nic-watchdog
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStopSec=180
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/sys/bus/pci /sys/devices
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET
+RestrictSUIDSGID=yes
+LockPersonality=yes
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target

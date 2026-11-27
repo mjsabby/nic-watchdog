@@ -1,0 +1,23 @@
+[package]
+name = "nic-watchdog"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+
+[dependencies]
+rustix = { version = "1", default-features = false, features = ["fs", "std"] }
+signal-hook = "0.3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+
+[profile.release]
+strip = true
+lto = "thin"
